@@ -174,9 +174,7 @@ body {
     transition: filter 0.15s;
 }
 
-/* =========================================
-   4. BUTTONS & ACTIONS
-   ========================================= */
+
 .btn-toggle {
     font-family: inherit;
     font-size: 0.8rem; 
@@ -192,9 +190,7 @@ body {
     flex-shrink: 0;
 }
 
-/* =========================================
-   5. CATEGORIES & CARDS
-   ========================================= */
+
 .category-section { 
     margin-top: 28px; 
 }
@@ -309,9 +305,7 @@ body {
     color: var(--accent); 
 }
 
-/* =========================================
-   6. GRID LAYOUT
-   ========================================= */
+
 .layout-grid { 
     margin-top: 24px; 
 }
@@ -326,9 +320,7 @@ body {
     width: 100%; 
 }
 
-/* =========================================
-   7. HOVER, ACTIVE & INTERACTIVITY
-   ========================================= */
+
 @media (hover: hover) {
     .btn-toggle:hover, 
     .hero-btn:hover { 
@@ -353,7 +345,7 @@ body {
     background: #1f3047; 
 }
 
-/* Accesibilidad con teclado */
+
 button:focus-visible, 
 a:focus-visible {
     outline: 2px solid var(--accent);
@@ -425,4 +417,122 @@ a:focus-visible {
         grid-template-columns: repeat(2, 1fr); 
         gap: 10px; 
     }
+}
+
+/* Botón de secciones en la barra superior */
+.menu-btn {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-size: 1.25rem;
+    line-height: 1;
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.menu-btn:active {
+    background: var(--panel);
+}
+
+@media (hover: hover) {
+    .menu-btn:hover {
+        background: var(--panel);
+        border-color: var(--accent);
+        color: #fff;
+    }
+}
+
+/* Fondo oscuro detrás del panel */
+.side-backdrop {
+    position: fixed;
+    inset: 70px 0 0 0;
+    background: rgba(8, 12, 18, 0.65);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 998;
+}
+
+.side-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Panel lateral izquierdo */
+.side-drawer {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    width: 240px;
+    height: calc(100vh - 70px);
+    background: var(--nav);
+    border-right: 1px solid var(--line);
+    box-shadow: 8px 0 24px rgba(0, 0, 0, 0.55);
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    padding: 16px 12px;
+}
+
+.side-drawer.open {
+    transform: translateX(0);
+}
+
+.drawer-header {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding: 0 10px 12px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+}
+
+.drawer-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.drawer-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 600;
+    border-left: 3px solid transparent;
+    transition: background 0.15s, color 0.15s;
+}
+
+.drawer-link.active {
+    background: var(--panel);
+    color: #fff;
+    border-left-color: var(--accent);
+}
+
+@media (hover: hover) {
+    .drawer-link:hover {
+        background: rgba(34, 52, 74, 0.65);
+        color: #fff;
+    }
+}
+
+.drawer-icon {
+    font-size: 1rem;
+    width: 20px;
+    text-align: center;
 }

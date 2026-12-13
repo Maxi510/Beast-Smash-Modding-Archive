@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herramientas | Beast Smash Archive</title>
+    <link rel="stylesheet" href="Menu.css">
+    <style>
+        .tool-banner {
+            position: relative;
+            margin: 20px 0 24px;
+            width: 100%;
+            aspect-ratio: 16 / 4;      /* Mantiene la proporción panorámica del render */
+            min-height: 150px;         /* Evita que en teléfonos muy chicos aplaste el texto */
+            max-height: 240px;         /* Evita que en monitores grandes ocupe media pantalla */
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            background: var(--card);
+            border: 1px solid var(--line);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+        }
+
+        .tool-banner img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: right center; /* Prioriza encuadrar al personaje si está a la derecha */
+        }
+
+        .tool-banner::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(10, 16, 24, 0.92) 0%, rgba(10, 16, 24, 0.65) 55%, rgba(10, 16, 24, 0.25) 100%);
+        }
+
+        .tool-banner-content {
+            position: relative;
+            z-index: 2;
+            padding: 24px;
+            max-width: 620px;
+        }
+
+        .tool-banner-content h1 {
+            font-size: 1.7rem;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+
+        .tool-banner-content p {
+            font-size: 0.9rem;
+            color: var(--text);
+            opacity: 0.88;
+        }
+
+        /* Barra de facetas */
+        .facet-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .facet-btn {
+            background: var(--card);
+            color: var(--text);
+            border: 1px solid var(--line);
+            padding: 9px 14px;
+            border-radius: 3px;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .facet-btn.active {
+            background: var(--panel);
+            color: #fff;
+            border-color: var(--accent);
+            box-shadow: inset 0 -2px 0 var(--accent);
+        }
+
+        @media (hover: hover) {
+            .facet-btn:hover:not(.active) {
+                border-color: var(--accent);
+                color: #fff;
+            }
+        }
+
+        /* Grid de herramientas */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .tool-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .tool-top {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .tool-logo {
+            width: 56px;
+            height: 56px;
+            object-fit: contain;
+            background: var(--bg-deep);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            padding: 6px;
+            flex-shrink: 0;
+        }
+
+        .tool-role {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            margin-bottom: 2px;
+        }
+
+        .tool-card h2 {
+            font-size: 1.2rem;
+            color: #fff;
+        }
+
+        .tool-desc {
+            font-size: 0.9rem;
+            line-height: 1.45;
+            color: var(--text);
+        }
+
+        .tool-meta {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            background: rgba(16, 24, 34, 0.7);
+            padding: 10px 12px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+        }
+
+        .tool-meta span {
+            color: #9ab0c4;
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+        }
+
+        .tool-meta strong {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .tool-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary-steam {
+            text-decoration: none;
+            color: #fff;
+            font-size: 0.84rem;
+            font-weight: 600;
+            padding: 9px 16px;
+            border-radius: 3px;
+            background: linear-gradient(90deg, #75b022 0%, #588a1b 100%);
+        }
+
+        .btn-secondary-steam {
+            text-decoration: none;
+            color: var(--accent);
+            font-size: 0.84rem;
+            font-weight: 600;
+            padding: 9px 14px;
+            border-radius: 3px;
+            background: transparent;
+            border: 1px solid var(--line);
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .info-panel {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            padding: 20px;
+            line-height: 1.55;
+        }
+
+        .info-panel h3 {
+            color: #fff;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+
+        @media (max-width: 768px) {
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            .tool-banner {
+                height: 175px;
+            }
+            .tool-banner-content h1 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-content">
+            <div class="brand">
+                <button class="menu-btn" id="menuToggleBtn" aria-label="Abrir menú de secciones" aria-expanded="false" onclick="toggleSideMenu()">☰</button>
+                <img src="BSM Archive Logo.png" alt="Logo" class="nav-logo" onerror="this.style.display='none'">
+                <span class="nav-title">Beast Smash Modding: Archive</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="side-backdrop" id="sideBackdrop" onclick="toggleSideMenu(false)"></div>
+
+    <aside class="side-drawer" id="sideDrawer" aria-hidden="true">
+        <div class="drawer-header">Secciones</div>
+        <nav class="drawer-nav">
+            <a href="index.html" class="drawer-link">
+                <span>Mods</span>
+            </a>
+            <a href="herramientas.html" class="drawer-link active">
+                <span>Herramientas</span>
+            </a>
+            <a href="creditos.html" class="drawer-link">
+                <span>Créditos</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-container">
+        <!-- Banner con tu render 3D -->
+        <section class="tool-banner">
+            <img src="BannerJuan.png" alt="Render 3D de herramientas" onerror="this.style.display='none'">
+            <div class="tool-banner-content">
+                <h1>Herramientas</h1>
+                <p>Todo lo necesario para fabricar mods con BS Tool y cargarlos en el juego con Ware.</p>
+            </div>
+        </section>
+
+        <!-- Botones en facetas -->
+        <div class="facet-bar" role="tablist" aria-label="Vistas de herramientas">
+            <button class="facet-btn active" onclick="switchFacet('catalogo', this)">Herramientas</button>
+            <button class="facet-btn" onclick="switchFacet('flujo', this)">Flujo: Crear → Cargar</button>
+            <button class="facet-btn" onclick="switchFacet('notas', this)">Notas y Compatibilidad</button>
+        </div>
+
+        <!-- Faceta 1: BS Tool y Ware -->
+        <section id="facet-catalogo" class="facet-view tools-grid">
+            <article class="tool-card">
+                <div>
+                    <div class="tool-top">
+                        <img src="ImagesTools/bs-tool-logo.png" alt="Logo BS Tool" class="tool-logo" onerror="this.style.display='none'">
+                        <div>
+                            <span class="tool-role">Creador de Mods</span>
+                            <h2>BS Tool</h2>
+                        </div>
+                    </div>
+                    <p class="tool-desc" style="margin-top: 12px;">
+                        Herramienta enfocada en crear y preparar mods para el juego de forma ordenada y lista para distribuir.
+                    </p>
+                </div>
+
+                <div class="tool-meta">
+                    <div><span>Función</span><strong>Creación de mods</strong></div>
+                    <div><span>Salida</span><strong>Paquete de mod</strong></div>
+                </div>
+
+                <div class="tool-actions">
+                    <a href="https://www.mediafire.com/file/x5ct2vjyblvs2kx/BS_Tool_-_Android_Edition.apk/file" class="btn-primary-steam">Descargar BS Tool</a>
+                    <button class="btn-secondary-steam" onclick="switchFacet('flujo', document.querySelectorAll('.facet-btn')[1])">Cómo se usa</button>
+                </div>
+            </article>
+
+            <article class="tool-card">
+                <div>
+                    <div class="tool-top">
+                        <img src="ImagesTools/ware-logo.png" alt="Logo Ware" class="tool-logo" onerror="this.style.display='none'">
+                        <div>
+                            <span class="tool-role">ModLoader</span>
+                            <h2>Ware</h2>
+                        </div>
+                    </div>
+                    <p class="tool-desc" style="margin-top: 12px;">
+                        ModLoader encargado de cargar y aplicar los mods dentro del juego sin tener que tocar archivos a ciegas.
+                    </p>
+                </div>
+
+                <div class="tool-meta">
+                    <div><span>Función</span><strong>ModLoader</strong></div>
+                    <div><span>Uso</span><strong>Carga al momento de instalarse</strong></div>
+                </div>
+
+                <div class="tool-actions">
+                    <a href="https://www.mediafire.com/file/ztmft1p01i5nk7k/ModLoader_Ware_-_Android_edition.zip/file" class="btn-primary-steam">Descargar Ware</a>
+                    <a href="index.html" class="btn-secondary-steam">Explorar mods</a>
+                </div>
+            </article>
+        </section>
+
+        <!-- Faceta 2: Flujo -->
+        <section id="facet-flujo" class="facet-view info-panel hidden">
+            <h3>Flujo recomendado: BS Tool + Ware</h3>
+            <p>
+                <strong>1. Crea con BS Tool:</strong> arma o ajusta tu textura, modelo o pack y genera el archivo del mod.<br>
+                <strong>2. Carga con Ware:</strong> coloca el mod donde corresponde y ábrelo mediante Ware para probarlo en el juego.<br>
+                <strong>3. Comparte y preserva:</strong> si quieres que quede respaldado en el archivo de la comunidad, súbelo limpio para que no se pierda.
+            </p>
+        </section>
+
+        <!-- Faceta 3: Notas -->
+        <section id="facet-notas" class="facet-view info-panel hidden">
+            <h3>Notas de compatibilidad</h3>
+            <p>
+                Revisa siempre la versión del juego indicada en cada mod antes de cargarlo con Ware, y mantén respaldos de tus archivos si el juego recibe parches nuevos.
+            </p>
+        </section>
+    </main>
+
+    <script>
+        function toggleSideMenu(forceState) {
+            const drawer = document.getElementById('sideDrawer');
+            const backdrop = document.getElementById('sideBackdrop');
+            const btn = document.getElementById('menuToggleBtn');
+
+            const isOpen = typeof forceState === 'boolean'
+                ? forceState
+                : !drawer.classList.contains('open');
+
+            drawer.classList.toggle('open', isOpen);
+            backdrop.classList.toggle('open', isOpen);
+            drawer.setAttribute('aria-hidden', String(!isOpen));
+            btn.setAttribute('aria-expanded', String(isOpen));
+            btn.innerText = isOpen ? '✕' : '☰';
+        }
+
+        function switchFacet(facetName, clickedBtn) {
+            document.querySelectorAll('.facet-view').forEach(el => el.classList.add('hidden'));
+            document.getElementById('facet-' + facetName).classList.remove('hidden');
+
+            document.querySelectorAll('.facet-btn').forEach(btn => btn.classList.remove('active'));
+            if (clickedBtn) clickedBtn.classList.add('active');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') toggleSideMenu(false);
+        });
+    </script>
+</body>
+</html>

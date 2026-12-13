@@ -11,11 +11,35 @@
     <header class="navbar">
         <div class="nav-content">
             <div class="brand">
+                <button class="menu-btn" id="menuToggleBtn" aria-label="Abrir menú de secciones" aria-expanded="false" onclick="toggleSideMenu()">
+                    ☰
+                </button>
                 <img src="BSM Archive Logo.png" alt="Logo" class="nav-logo" onerror="this.style.display='none'">
                 <span class="nav-title">Beast Smash Modding: Archive</span>
             </div>
         </div>
     </header>
+
+    <!-- Fondo oscuro detrás del panel -->
+    <div class="side-backdrop" id="sideBackdrop" onclick="toggleSideMenu(false)"></div>
+
+    <!-- Panel lateral izquierdo -->
+    <aside class="side-drawer" id="sideDrawer" aria-hidden="true">
+        <div class="drawer-header">
+            <span>Secciones</span>
+        </div>
+        <nav class="drawer-nav">
+            <a href="index.html" class="drawer-link active">
+                <span>Mods</span>
+            </a>
+            <a href="herramientas.html" class="drawer-link">
+                <span>Herramientas</span>
+            </a>
+            <a href="creditos.html" class="drawer-link">
+                <span>Créditos</span>
+            </a>
+        </nav>
+    </aside>
 
     <main class="main-container">
 
@@ -34,6 +58,8 @@
                 <a class="hero-btn" id="heroBtn" href="Mods/Texturepack.html">Ver mod</a>
             </div>
         </section>
+
+        
 
 
         <div class="catalogue-action-bar" style="margin: 24px 0; display: flex; justify-content: center;">
@@ -147,7 +173,7 @@
                         </div>
                         <div class="card-info">
                             <h3>EpicFace CheeryBomb</h3>
-                            <p class="author">Por <span>Maxi</span></p>
+                            <p class="author">Por <span>Juncoo</span></p>
                         </div>
                     </a>
                     <a href="Mods/LuigiRage-mod.html" class="mod-card">
@@ -200,6 +226,26 @@
                             <p class="author">Por <span>CanalSmash</span></p>
                         </div>
                     </a>
+                    <a href="Mods/Herobrine-mod.html" class="mod-card">
+                        <div class="card-media">
+                            <img src="ImagesMods/Herobrine.png" alt="Herobrine" loading="lazy">
+                            <span class="badge badge-texture">Textura</span>
+                        </div>
+                        <div class="card-info">
+                            <h3>Herobrine</h3>
+                            <p class="author">Por <span>VelizFenix</span></p>
+                        </div>
+                    </a>
+                    <a href="Mods/ChillbaraRTX-mod.html" class="mod-card">
+                        <div class="card-media">
+                            <img src="ImagesMods/ChillbaraRTX.png" alt="ChillbaraRTX" loading="lazy">
+                            <span class="badge badge-texture">Textura</span>
+                        </div>
+                        <div class="card-info">
+                            <h3>ChillbaraRTX</h3>
+                            <p class="author">Por <span>Maxi</span></p>
+                        </div>
+                    </a>
                     <a href="Mods/TunTunRTX.html" class="mod-card">
                         <div class="card-media">
                             <img src="ImagesMods/PortadaTun.png" alt="TunTun" loading="lazy">
@@ -222,7 +268,7 @@
                     </a>
                     <a href="Mods/JuanDeath-mod.html" class="mod-card">
                         <div class="card-media">
-                            <img src="ImagesMods/Juan Mod.png" alt="JuanDeath-mod" loading="lazy">
+                            <img src="ImagesMods/Juan mod.png" alt="JuanDeath-mod" loading="lazy">
                             <span class="badge badge-texture">Textura</span>
                         </div>
                         <div class="card-info">
@@ -350,6 +396,28 @@
                 isGrid = false;
             }
         }
+
+        function toggleSideMenu(forceState) {
+            const drawer = document.getElementById('sideDrawer');
+            const backdrop = document.getElementById('sideBackdrop');
+            const btn = document.getElementById('menuToggleBtn');
+
+            const isOpen = typeof forceState === 'boolean'
+                ? forceState
+                : !drawer.classList.contains('open');
+
+            drawer.classList.toggle('open', isOpen);
+            backdrop.classList.toggle('open', isOpen);
+            drawer.setAttribute('aria-hidden', String(!isOpen));
+            btn.setAttribute('aria-expanded', String(isOpen));
+            btn.innerText = isOpen ? '✕' : '☰';
+        }
+
+        // Opcional: cerrar con tecla Escape en PC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') toggleSideMenu(false);
+        });
+
     </script>
 </body>
 </html>

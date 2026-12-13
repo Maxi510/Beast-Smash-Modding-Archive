@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Créditos | Beast Smash Archive</title>
+    <link rel="stylesheet" href="Menu.css">
+    <style>
+        .credits-header {
+            margin: 24px 0 20px;
+        }
+
+        .credits-kicker {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .credits-header h1 {
+            font-size: 1.75rem;
+            color: #fff;
+        }
+
+        .credits-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-left: 4px solid var(--accent);
+            border-radius: 4px;
+            padding: 22px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        .credits-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .credits-pill {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            padding: 4px 9px;
+            border-radius: 2px;
+            background: var(--panel);
+            color: var(--text);
+            border: 1px solid var(--line);
+        }
+
+        .credits-text {
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: var(--text);
+            white-space: pre-line;
+        }
+
+        .authors-box {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            padding: 20px;
+        }
+
+        .authors-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .author-chip {
+            background: var(--bg-deep);
+            border: 1px solid var(--line);
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 8px 13px;
+            border-radius: 3px;
+            transition: border-color 0.15s, transform 0.15s;
+        }
+
+        @media (hover: hover) {
+            .author-chip:hover {
+                border-color: var(--accent);
+                transform: translateY(-1px);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .credits-header h1 {
+                font-size: 1.4rem;
+            }
+
+            .credits-card,
+            .authors-box {
+                padding: 16px;
+            }
+
+            .author-chip {
+                font-size: 0.8rem;
+                padding: 7px 11px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-content">
+            <div class="brand">
+                <button class="menu-btn" id="menuToggleBtn" aria-label="Abrir menú de secciones" aria-expanded="false" onclick="toggleSideMenu()">☰</button>
+                <img src="BSM Archive Logo.png" alt="Logo" class="nav-logo" onerror="this.style.display='none'">
+                <span class="nav-title">Beast Smash Modding: Archive</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="side-backdrop" id="sideBackdrop" onclick="toggleSideMenu(false)"></div>
+
+    <aside class="side-drawer" id="sideDrawer" aria-hidden="true">
+        <div class="drawer-header">Secciones</div>
+        <nav class="drawer-nav">
+            <a href="index.html" class="drawer-link">
+                <span>Mods</span>
+            </a>
+            <a href="herramientas.html" class="drawer-link">
+                <span>Herramientas</span>
+            </a>
+            <a href="creditos.html" class="drawer-link active">
+                <span>Créditos</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-container">
+        <div class="credits-header">
+            <div class="credits-kicker">Acerca del sitio</div>
+            <h1>Créditos</h1>
+        </div>
+
+        <section class="credits-card">
+            <div class="credits-badges">
+                <span class="credits-pill">Proyecto No Oficial</span>
+                <span class="credits-pill">Sin Fines de Lucro</span>
+                <span class="credits-pill">Hecho por una Persona</span>
+            </div>
+
+
+            <p class="credits-text" id="creditsCustomText">
+                Esta web es un proyecto no oficial, del cual soy el único responsable. Su único propósito es ayudar a la comunidad, centralizando los mods en un mismo lugar para la preservación y distribución de los mismos. Cada mod fue agregado con el permiso del creador. Esta web es un regalo a la comunidad de Beast Smash, sin más, y ha sido creada como un puro hobby, sin ninguna intención de lucrar con ello.
+            </p>
+        </section>
+
+        <section class="authors-box">
+            <h2 class="category-title" style="margin-top: 0;">Creadores de Mods</h2>
+            <p style="font-size: 0.88rem; color: #9ab0c4;">
+                Gracias a cada autor por crear y compartir sus modificaciones con la comunidad.
+            </p>
+            <div class="authors-list">
+                <span class="author-chip">CanalSmash</span>
+                <span class="author-chip">Maxi</span>
+                <span class="author-chip">todocosasuwu_233</span>
+                <span class="author-chip">Juncoo</span>
+                <span class="author-chip">HolaSoyAlex</span>
+                <span class="author-chip">MaxBeastSmash</span>
+                <span class="author-chip">VelizFenix</span>
+                <span class="author-chip">PanaCreeper</span>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function toggleSideMenu(forceState) {
+            const drawer = document.getElementById('sideDrawer');
+            const backdrop = document.getElementById('sideBackdrop');
+            const btn = document.getElementById('menuToggleBtn');
+
+            const isOpen = typeof forceState === 'boolean'
+                ? forceState
+                : !drawer.classList.contains('open');
+
+            drawer.classList.toggle('open', isOpen);
+            backdrop.classList.toggle('open', isOpen);
+            drawer.setAttribute('aria-hidden', String(!isOpen));
+            btn.setAttribute('aria-expanded', String(isOpen));
+            btn.innerText = isOpen ? '✕' : '☰';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') toggleSideMenu(false);
+        });
+    </script>
+</body>
+</html>
